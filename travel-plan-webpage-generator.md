@@ -6,12 +6,18 @@
 
 ## 功能特性
 
-### 1. 地点卡片系统
+### 1. 共享相册横幅
+- 在页面顶部添加醒目的共享相册入口
+- 提供 Google Photos 或其他云相册链接
+- 提醒参与者上传照片和视频
+- 使用渐变色背景和脉冲动画吸引注意
+
+### 2. 地点卡片系统
 - 每个地点显示为可点击的卡片/链接
 - 点击后跳转到 Google Maps 对应位置
 - 悬停显示地点图片和描述的 Tooltip
 
-### 2. Google Maps 集成
+### 3. Google Maps 集成
 ```html
 <!-- 推荐：使用 search API 路径（兼容性最好） -->
 <a href="https://www.google.com/maps/search/?api=1&query=地点名称+城市+国家" 
@@ -32,11 +38,11 @@
 
 **重要**：`search/?api=1&query=` 格式兼容性最好，特别是对于超市、商店等非知名地标。
 
-### 3. 版本控制
+### 4. 版本控制
 - 在页脚显示版本号和更新日期
 - 格式：`版本 X.X | 更新于 YYYY-MM-DD`
 
-### 4. 多语言支持（可选）
+### 5. 多语言支持（可选）
 - 支持中英文切换
 - 使用 `data-zh` 和 `data-en` 属性存储翻译
 
@@ -200,7 +206,58 @@
             cursor: pointer;
             pointer-events: auto;
         }
-        
+
+        /* 共享相册横幅样式 */
+        .photo-share-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 30px rgba(255, 107, 107, 0.3);
+            }
+            50% {
+                box-shadow: 0 8px 40px rgba(255, 107, 107, 0.5);
+            }
+        }
+        .photo-share-banner h2 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .photo-share-banner p {
+            color: white;
+            font-size: 1em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        .photo-share-button {
+            display: inline-block;
+            background: white;
+            color: #ff6b6b;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .photo-share-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+            background: #fff5f5;
+        }
+
         /* 待办事项样式 */
         .todo-section {
             background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
@@ -245,7 +302,18 @@
             <h1>🎄 旅行计划标题</h1>
             <p class="subtitle">旅行日期范围</p>
         </header>
-        
+
+        <!-- 共享相册横幅 -->
+        <section class="photo-share-banner">
+            <h2>📸 共享相册 📷</h2>
+            <p>记录我们的美好时光！欢迎大家上传照片和视频到共享相册</p>
+            <a href="https://photos.app.goo.gl/你的相册链接"
+               target="_blank"
+               class="photo-share-button">
+                🌟 点击上传照片/视频 🌟
+            </a>
+        </section>
+
         <!-- 行程段落 -->
         <section class="trip-section">
             <div class="section-header">
@@ -492,7 +560,35 @@
 
 ## 使用说明
 
-### 1. 创建地点链接
+### 1. 添加共享相册横幅
+在页面顶部（header 之后）添加醒目的共享相册入口：
+
+```html
+<!-- 共享相册横幅 -->
+<section class="photo-share-banner">
+    <h2>📸 共享相册 📷</h2>
+    <p>记录我们的美好时光！欢迎大家上传照片和视频到共享相册</p>
+    <a href="https://photos.app.goo.gl/你的Google相册链接"
+       target="_blank"
+       class="photo-share-button">
+        🌟 点击上传照片/视频 🌟
+    </a>
+</section>
+```
+
+**设置步骤：**
+1. 在 Google Photos 创建共享相册
+2. 获取相册分享链接
+3. 替换模板中的链接地址
+4. 可自定义横幅文字和按钮文本
+
+**设计特点：**
+- 红橙渐变背景，醒目吸睛
+- 脉冲动画效果（阴影跳动）
+- 白色大按钮，悬停有浮起效果
+- 移动端和桌面端自适应
+
+### 2. 创建地点链接
 为每个地点创建可点击的链接，格式如下：
 ```html
 <!-- 推荐格式：使用 data-tooltip 属性 -->
@@ -511,7 +607,7 @@
 </li>
 ```
 
-### 2. Google Maps URL 格式
+### 3. Google Maps URL 格式
 **推荐使用 search API 格式**（兼容性最好）：
 - 格式：`https://www.google.com/maps/search/?api=1&query=地点名称+城市+国家`
 - 空格用 `+` 替代
@@ -531,7 +627,7 @@
   - ❌ 错误：`place/New+World+Morrinsville`
   - ✅ 正确：`search/?api=1&query=New+World+Supermarket+Morrinsville+New+Zealand`
 
-### 3. Tooltip 数据属性
+### 4. Tooltip 数据属性
 每个地点链接需要添加以下属性：
 - `data-tooltip`: 地点的简短描述（会显示在悬停提示中）
 - `data-image`: 地点图片 URL（推荐使用 Unsplash 等免费图片源）
@@ -541,7 +637,7 @@ data-tooltip="26米高的美丽瀑布，有短步道环绕，是旺格雷最受�
 data-image="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800&q=80"
 ```
 
-### 4. 更新版本信息
+### 5. 更新版本信息
 每次更新行程时，修改页脚的版本号：
 ```html
 <p data-zh="版本 2.1 | 更新于 2024-12-02" data-en="Version 2.1 | Updated Dec 2, 2024">
@@ -549,10 +645,10 @@ data-image="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800&q
 </p>
 ```
 
-### 5. 添加新的每日卡片
+### 6. 添加新的每日卡片
 复制 `.day-card` 结构，修改日期编号和内容
 
-### 6. 自定义颜色主题
+### 7. 自定义颜色主题
 - 主色调：修改 `#667eea` 和 `#764ba2`
 - 强调色：可添加第二主题色如 `#ee0979`（用于第二段行程）
 
@@ -560,6 +656,20 @@ data-image="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800&q
 
 ```markdown
 ## 更新日志
+
+### v1.6 (2025-12-03)
+- 📸 添加醒目的共享相册横幅
+- 提供 Google Photos 共享相册链接
+- 脉冲动画效果，吸引用户上传照片
+
+### v1.5 (2025-12-03)
+- 🗺️ 新增返程7个观光景点
+- 详细的时间安排和停留建议
+- 丰富旅行体验
+
+### v1.4 (2025-12-03)
+- 📅 优化海滩活动时间安排
+- 添加详细时间表和分工说明
 
 ### v1.3 (2025-12-03)
 - 🐛 修复手机端 Tooltip 点击无法跳转的 bug
@@ -582,19 +692,24 @@ data-image="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800&q
 
 ## 最佳实践
 
-1. **地点命名**：使用完整地名，包含城市/国家以提高 Google Maps 搜索准确性
-2. **图片优化**：
+1. **共享相册设置**：
+   - 提前创建 Google Photos 共享相册
+   - 设置为"任何有链接的人都可以添加照片"
+   - 将相册链接放在页面顶部醒目位置
+   - 提醒参与者活动期间及时上传照片
+2. **地点命名**：使用完整地名，包含城市/国家以提高 Google Maps 搜索准确性
+3. **图片优化**：
    - Tooltip 图片建议使用 Unsplash 等高质量免费图片源
    - URL 参数添加 `?w=800&q=80` 控制尺寸和质量
-3. **响应式测试**：确保在手机和平板上正常显示
-4. **定期更新**：每次修改行程后更新版本号和日期
-5. **备份**：保留每个主要版本的备份
-6. **多语言支持**：使用 `data-zh` 和 `data-en` 属性存储翻译文本
-7. **触摸设备支持**：
+4. **响应式测试**：确保在手机和平板上正常显示
+5. **定期更新**：每次修改行程后更新版本号和日期
+6. **备份**：保留每个主要版本的备份
+7. **多语言支持**：使用 `data-zh` 和 `data-en` 属性存储翻译文本
+8. **触摸设备支持**：
    - 点击地点链接显示 Tooltip 卡片
    - 点击 Tooltip 卡片跳转到 Google Maps
    - 点击其他区域自动关闭 Tooltip
-8. **Google Maps 链接验证**：
+9. **Google Maps 链接验证**：
    - 发布前务必在手机和电脑上测试所有地点链接
    - 连锁店/超市等需使用完整街道地址
 
